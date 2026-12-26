@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="media/hamster-cursor.mp4">
+  <a href="https://raw.githubusercontent.com/eyedroot/HamsterCursor/main/media/hamster-cursor.mp4">
     <img src="media/preview.gif" width="864" alt="Hamster Cursor for macOS. A golden hamster runs after a sunflower seed and taps it with a paw.">
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://raw.githubusercontent.com/eyedroot/HamsterCursor/main/media/hamster-cursor.mp4">Watch the 16-second demo</a></strong>
+  <strong><a href="https://raw.githubusercontent.com/eyedroot/HamsterCursor/main/media/hamster-cursor.mp4">Download the 16-second demo (MP4)</a></strong>
   &nbsp; · &nbsp; 1080p at 60 fps &nbsp; · &nbsp; <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#menu-bar-controls">Controls</a>
 </p>
 
@@ -15,7 +15,7 @@ Aim with **the pointed tip of the seed**. When you click, the hamster reaches ou
 
 ## Quick start
 
-You’ll need a Mac with a Metal-capable GPU and Xcode or the Xcode Command Line Tools. The app uses Swift, AppKit, and Metal with no third-party packages.
+Use a Mac with a Metal-capable GPU and Xcode or the Xcode Command Line Tools. Choose a local folder outside iCloud Drive for the build. The app uses Swift, AppKit, and Metal with no third-party packages.
 
 ```sh
 git clone https://github.com/eyedroot/HamsterCursor.git
@@ -55,13 +55,13 @@ The hamster sits in a transparent window that lets mouse events pass through. Th
 
 Hamster Cursor hides during macOS screenshot sessions, while Shottr is active, and when it detects a full-display selection overlay. Detection is best effort. Some instant captures can include the hamster, and other full-screen overlays can trigger a pause. Use **캡처용으로 10초 숨기기** before taking a shot if needed.
 
-The current build was tested on Apple silicon running macOS 27.4. The app uses private WindowServer APIs to hide the system pointer while another app is active. Behavior can change across macOS versions. If you see two pointers, pause or quit from the paw menu.
+Tested on Apple silicon with macOS 27.4 and Swift 6.4.4. The app uses private WindowServer APIs to hide the system pointer while another app is active. Behavior can change across macOS versions. If you see two pointers, pause or quit from the paw menu.
 
 ## Under the fur
 
 The [Metal shader](HamsterCursor/Hamster.metal) draws the body, fur, whiskers, and paws from geometry and procedural shading. [Motion.swift](HamsterCursor/Motion.swift) turns mouse movement into a heading and stride. [Placement.swift](HamsterCursor/Placement.swift) keeps the hamster behind the seed and steers it away from screen edges.
 
-The [MP4](media/hamster-cursor.mp4) uses the app’s renderer with a scripted mouse path. The close-ups and three-coat comparison are enlarged for the demo.
+The demo uses the app’s renderer with a scripted mouse path. The close-ups and three-coat comparison are enlarged for the demo.
 
 <details>
 <summary><strong>Build checks and preview generation</strong></summary>
@@ -73,7 +73,7 @@ Run these from the repository root after building. The checks exercise movement,
 ./HamsterCursor.app/Contents/MacOS/HamsterCursor --test
 ```
 
-To render a local motion preview and a matching PNG, pass an output path. The rendering checks require Metal.
+To render a local motion preview and a PNG of the three coats, pass an output path. The rendering checks require Metal.
 
 ```sh
 mkdir -p .build
