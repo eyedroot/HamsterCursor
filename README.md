@@ -5,8 +5,10 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://raw.githubusercontent.com/eyedroot/HamsterCursor/main/media/hamster-cursor.mp4">Download the 16-second demo (MP4)</a></strong>
-  &nbsp; · &nbsp; 1080p at 60 fps &nbsp; · &nbsp; <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#menu-bar-controls">Controls</a>
+  <strong><a href="https://github.com/eyedroot/HamsterCursor/releases/latest/download/HamsterCursor.dmg">Download for macOS</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/eyedroot/HamsterCursor/releases/latest">Release notes</a>
+  &nbsp; · &nbsp; <a href="https://raw.githubusercontent.com/eyedroot/HamsterCursor/main/media/hamster-cursor.mp4">16-second demo (MP4)</a>
+  &nbsp; · &nbsp; <a href="LICENSE">MIT License</a>
 </p>
 
 **Hamster Cursor** is a macOS menu bar app that turns your pointer into a sunflower seed. A tiny 3D hamster chases it across the screen.
@@ -15,16 +17,13 @@ Aim with **the pointed tip of the seed**. When you click, the hamster reaches ou
 
 ## Quick start
 
-Use a Mac with a Metal-capable GPU and Xcode or the Xcode Command Line Tools. Choose a local folder outside iCloud Drive for the build. The app uses Swift, AppKit, and Metal with no third-party packages.
+**macOS 14 or later** · Apple silicon and Intel · Metal-capable GPU
 
-```sh
-git clone https://github.com/eyedroot/HamsterCursor.git
-cd HamsterCursor
-./HamsterCursor/build.sh
-open ./HamsterCursor.app
-```
+1. [Download HamsterCursor.dmg](https://github.com/eyedroot/HamsterCursor/releases/latest/download/HamsterCursor.dmg) and open it.
+2. Drag **HamsterCursor** into **Applications**, then eject the disk image.
+3. Open **HamsterCursor** from Applications. Look for the **paw print** in the menu bar.
 
-Look for the **paw print in the menu bar**. The app starts without a Dock icon or a main window. The build script creates an ad hoc signed app in the repository root. You can move it to Applications after quitting it.
+The app has no Dock icon or main window. The release is signed with Developer ID and notarized by Apple. You can install it without Xcode.
 
 ## A few things to try
 
@@ -55,7 +54,7 @@ The hamster sits in a transparent window that lets mouse events pass through. Th
 
 Hamster Cursor hides during macOS screenshot sessions, while Shottr is active, and when it detects a full-display selection overlay. Detection is best effort. Some instant captures can include the hamster, and other full-screen overlays can trigger a pause. Use **캡처용으로 10초 숨기기** before taking a shot if needed.
 
-Tested on Apple silicon with macOS 27.4 and Swift 6.4.4. The app uses private WindowServer APIs to hide the system pointer while another app is active. Behavior can change across macOS versions. If you see two pointers, pause or quit from the paw menu.
+Runtime testing used Apple silicon with macOS 27.4. The Intel build has not been tested on Intel hardware. The app uses private WindowServer APIs to hide the system pointer while another app is active. Behavior can change across macOS versions. If you see two pointers, pause or quit from the paw menu.
 
 ## Under the fur
 
@@ -64,7 +63,18 @@ The [Metal shader](HamsterCursor/Hamster.metal) draws the body, fur, whiskers, a
 The demo uses the app’s renderer with a scripted mouse path. The close-ups and three-coat comparison are enlarged for the demo.
 
 <details>
-<summary><strong>Build checks and preview generation</strong></summary>
+<summary><strong>Build from source and run the checks</strong></summary>
+
+Install Xcode or the Xcode Command Line Tools and choose a local folder outside iCloud Drive. The app uses Swift, AppKit, and Metal with no third-party packages.
+
+```sh
+git clone https://github.com/eyedroot/HamsterCursor.git
+cd HamsterCursor
+./HamsterCursor/build.sh
+open ./HamsterCursor.app
+```
+
+The script creates an ad hoc signed app for your Mac. Use `./HamsterCursor/build.sh --universal` to build both architectures. Local builds do not carry the release signature or notarization ticket.
 
 Run these from the repository root after building. The checks exercise movement, paw timing, placement, capture detection, and antialiasing without taking over your pointer.
 
@@ -81,3 +91,7 @@ mkdir -p .build
 ```
 
 </details>
+
+## License
+
+[MIT](LICENSE) · Copyright © 2026 eyedroot
